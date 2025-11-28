@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Process Products</title>
+</head>
+<body>
+  <h2>Products Price Check</h2>
+  <div id="output"></div>
+
+  <script>
+    // Products array
+    const products = [
+      { name: "Laptop", price: 1000 },
+      { name: "Mouse", price: 20 },
+      { name: "Keyboard", price: 45 },
+      { name: "Monitor", price: 150 }
+    ];
+
+    // Output container
+    const outputDiv = document.getElementById("output");
+
+    // Function to process products
+    function processProducts(products) {
+      // Step 1: Extract names using map
+      const productNames = products.map(product => product.name);
+      outputDiv.innerHTML += `<p>Product Names: ${productNames.join(", ")}</p>`;
+
+      // Step 2: Iterate using forEach to check price
+      products.forEach(product => {
+        const msg = product.price > 50
+          ? `${product.name} is above $50`
+          : `${product.name} is below $50`;
+        outputDiv.innerHTML += `<p>${msg}</p>`;
+      });
+    }
+
+    // Call function
+    processProducts(products);
+  </script>
+</body>
+</html>
